@@ -72,6 +72,7 @@ Invalid API key · Please run /login
 cat .env  # Should show one of:
 # CLAUDE_CODE_OAUTH_TOKEN=sk-ant-oat01-...  (subscription)
 # ANTHROPIC_API_KEY=sk-ant-api03-...        (pay-per-use)
+# ANTHROPIC_BASE_URL=https://...            (optional: custom API endpoint)
 ```
 
 #### Root User Restriction
@@ -84,7 +85,7 @@ cat .env  # Should show one of:
 
 **Runtime note:** Environment variables passed via `-e` may be lost when using `-i` (interactive/piped stdin).
 
-**Workaround:** The system extracts only authentication variables (`CLAUDE_CODE_OAUTH_TOKEN`, `ANTHROPIC_API_KEY`) from `.env` and mounts them for sourcing inside the container. Other env vars are not exposed.
+**Workaround:** The system extracts only authentication variables (`CLAUDE_CODE_OAUTH_TOKEN`, `ANTHROPIC_API_KEY`) and the optional `ANTHROPIC_BASE_URL` from `.env` and passes them to the container. Other env vars are not exposed.
 
 To verify env vars are reaching the container:
 ```bash

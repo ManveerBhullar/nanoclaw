@@ -242,6 +242,13 @@ ANTHROPIC_API_KEY=sk-ant-api03-...
 
 Only the authentication variables (`CLAUDE_CODE_OAUTH_TOKEN` and `ANTHROPIC_API_KEY`) are extracted from `.env` and written to `data/env/env`, then mounted into the container at `/workspace/env-dir/env` and sourced by the entrypoint script. This ensures other environment variables in `.env` are not exposed to the agent. This workaround is needed because some container runtimes lose `-e` environment variables when using `-i` (interactive mode with piped stdin).
 
+**Optional: Custom API Endpoint**
+
+To use a custom API endpoint (e.g., for proxies or alternative providers), set:
+```bash
+ANTHROPIC_BASE_URL=https://api.z.ai/api/anthropic
+```
+
 ### Changing the Assistant Name
 
 Set the `ASSISTANT_NAME` environment variable:
